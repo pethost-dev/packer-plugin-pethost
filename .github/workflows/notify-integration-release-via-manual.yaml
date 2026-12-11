@@ -1,5 +1,7 @@
 # Publishes a release's docs to the Packer integrations portal
-# (developer.hashicorp.com/packer/integrations/pethost-dev/pethost), run by hand for a release.
+# (developer.hashicorp.com/packer/integrations/pethost-dev/pethost), run by hand: for the first
+# release once HashiCorp has registered the plugin, and for docs changed since a release. A tag's
+# release publishes its own docs (release.yml).
 name: Notify Integration Release (Manual)
 on:
   workflow_dispatch:

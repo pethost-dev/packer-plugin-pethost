@@ -1,5 +1,6 @@
 # A tag v<version> builds the plugin for every platform and publishes it as the GitHub release
-# that `packer init` downloads, its checksums signed with the release key (KEYS).
+# that `packer init` downloads, its checksums signed with the release key (KEYS), then sends the
+# release's docs to the Packer integrations portal.
 name: release
 on:
   push:
@@ -35,3 +36,46 @@ jobs:
           GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           API_VERSION: ${{ steps.plugin_describe.outputs.api_version }}
+
+  # The release's docs (.web-docs) go to the Packer integrations portal once it is published.
+  # The portal takes them only for a plugin HashiCorp has registered: the first release went to it
+  # by hand, after the registration (notify-integration-release-via-manual.yaml).
+  notify-integration-release:
+    needs: goreleaser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .go-version
+      # The compiled docs must be the docs' own.
+      - shell: bash
+        run: make generate
+      - shell: bash
+        run: |
+          if [[ -z "$(git status -s)" ]]; then
+            echo "OK"
+          else
+            echo "Docs have been updated, but the compiled docs have not been committed."
+            echo "Run 'make generate', and commit the result to resolve this error."
+            exit 1
+          fi
+      - name: Version without its v
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+      - name: Checkout integration-release-action
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: hashicorp/integration-release-action
+          path: ./integration-release-action
+      - name: Notify Release
+        uses: ./integration-release-action
+        with:
+          integration_identifier: "packer/pethost-dev/pethost"
+          release_version: ${{ steps.version.outputs.version }}
+          release_sha: ${{ github.ref }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
