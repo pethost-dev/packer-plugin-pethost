@@ -1,0 +1,14 @@
+The key that signs the SHA256SUMS of this plugin's releases:
+Pethost release signing (packer-plugin-pethost) <team@pethost.dev>
+Fingerprint: 44E1 36DE 38C7 2DB9 B226 7958 8B10 E5F3 5810 DDC1 
+
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mDMEaxwYBxYJKwYBBAHaRw8BAQdAmLCz2bSs/8WivaQb/uibjj1xKUPEZfUToH96
+B8mdqVK0QlBldGhvc3QgcmVsZWFzZSBzaWduaW5nIChwYWNrZXItcGx1Z2luLXBl
+dGhvc3QpIDx0ZWFtQHBldGhvc3QuZGV2PoiQBBMWCgA4FiEEROE23jjHLbmyJnlY
+ixDl81gQ3cEFAmscGAcCGwMFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AACgkQixDl
+81gQ3cHy7wEAz5uPbAXECLN716CEAKLc8192hLxKJOGpQdE/uJyl7ogA/A/oMKOz
+S1diouYlYnCtWzybjiWPET5krI53xOZnxI0C
+=XMWg
+-----END PGP PUBLIC KEY BLOCK-----

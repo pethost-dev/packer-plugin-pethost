@@ -1,0 +1,6 @@
+packer-plugin-pethost
+**/packer_log*.txt
+crash.log
+
+dist/*
+.docs/*

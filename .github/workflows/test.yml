@@ -1,0 +1,25 @@
+# Every push and pull request: vet, tests, the plugin check, and the compiled docs in step
+# with docs/ and the code's comments.
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .go-version
+      - run: go vet ./...
+      - run: make test
+      - run: make plugin-check
+      - name: Compiled docs are up to date
+        run: |
+          make generate
+          git diff --exit-code
+          test -z "$(git status --porcelain)"

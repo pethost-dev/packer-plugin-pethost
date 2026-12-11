@@ -1,0 +1,25 @@
+<!-- Code generated from the comments of the Config struct in post-processor/pethost/config.go; DO NOT EDIT MANUALLY -->
+
+- `token` (string) - An API token of your Pethost account, `pth_...`, which you make in the panel's Settings,
+  under API tokens. Defaults to the environment variable `PETHOST_TOKEN`.
+
+- `workspace` (string) - The workspace to deploy to, by its id or its name. Defaults to the environment variable
+  `PETHOST_WORKSPACE`. Without either, the account's only workspace is used.
+
+- `image` (string) - The image the project runs, such as `ghcr.io/you/hello:1.0`. Defaults to the input
+  artifact's image: the one `docker-push` pushed, pinned by the digest it read. Pethost
+  pulls it, so anyone must be able to pull it. Not with `compose`.
+
+- `service` (string) - The name of the service that runs the image in the compose.yaml the post-processor writes.
+  Defaults to `app`.
+
+- `compose` (string) - A whole compose.yaml to deploy in place of the one the post-processor writes, for a project
+  with more than one service or a volume, for example
+  `templatefile("compose.yaml.pkrtpl", { image = local.image })`. It is taken as written. An
+  `x-pethost` block in it is read only by the build that creates the project: later builds
+  keep the project's. Not with `image`.
+
+- `api_url` (string) - The address of the Pethost API. Defaults to the environment variable `PETHOST_URL`, and
+  else to `https://console.pethost.dev`.
+
+<!-- End of code generated from the comments of the Config struct in post-processor/pethost/config.go; -->
